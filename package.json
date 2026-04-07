@@ -1,0 +1,123 @@
+{
+  "name": "@apps/url-shortener",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "targets": {
+      "build": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "webpack-cli build",
+          "args": [
+            "node-env=production"
+          ]
+        },
+        "configurations": {
+          "development": {
+            "args": [
+              "node-env=development"
+            ]
+          }
+        }
+      },
+      "serve": {
+        "continuous": true,
+        "executor": "@nx/js:node",
+        "defaultConfiguration": "development",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "buildTarget": "@apps/url-shortener:build",
+          "runBuildTargetDependencies": false
+        },
+        "configurations": {
+          "development": {
+            "buildTarget": "@apps/url-shortener:build:development"
+          },
+          "production": {
+            "buildTarget": "@apps/url-shortener:build:production"
+          }
+        }
+      },
+      "test": {
+        "options": {
+          "passWithNoTests": true
+        }
+      },
+      "test:int": {
+        "executor": "@nx/jest:jest",
+        "options": {
+          "jestConfig": "apps/url-shortener/jest.int.config.ts",
+          "passWithNoTests": true
+        }
+      },
+      "infra:up": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "docker compose -f docker-compose.yml up -d",
+          "cwd": "apps/url-shortener"
+        }
+      },
+      "infra:down": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "docker compose -f docker-compose.yml down",
+          "cwd": "apps/url-shortener"
+        }
+      },
+      "docker-build": {
+        "dependsOn": [
+          "build"
+        ],
+        "command": "docker build -f apps/url-shortener/Dockerfile . -t system-craft-url-shortener"
+      },
+      "prisma-deploy": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "pnpm prisma migrate deploy",
+          "cwd": "apps/url-shortener"
+        }
+      },
+      "prisma-format": {
+        "executor": "@nx-tools/nx-prisma:format"
+      },
+      "prisma-generate": {
+        "executor": "@nx-tools/nx-prisma:generate"
+      },
+      "prisma-migrate": {
+        "executor": "@nx-tools/nx-prisma:migrate"
+      },
+      "prisma-pull": {
+        "executor": "@nx-tools/nx-prisma:pull"
+      },
+      "prisma-push": {
+        "executor": "@nx-tools/nx-prisma:push"
+      },
+      "prisma-reset": {
+        "executor": "@nx-tools/nx-prisma:reset"
+      },
+      "prisma-resolve": {
+        "executor": "@nx-tools/nx-prisma:resolve"
+      },
+      "prisma-seed": {
+        "executor": "@nx-tools/nx-prisma:seed"
+      },
+      "prisma-status": {
+        "executor": "@nx-tools/nx-prisma:status"
+      },
+      "prisma-studio": {
+        "executor": "@nx-tools/nx-prisma:studio"
+      },
+      "prisma-validate": {
+        "executor": "@nx-tools/nx-prisma:validate"
+      }
+    }
+  },
+  "dependencies": {
+    "@nestjs-redis/client": "1.0.0-0",
+    "@nestjs-redis/throttler-storage": "1.0.0-0",
+    "redis": "^5.10.0",
+    "@nestjs/throttler": "^6.4.0"
+  }
+}
