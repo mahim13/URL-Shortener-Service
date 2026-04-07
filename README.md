@@ -1,6 +1,6 @@
 # 🔗 URL Shortener
 
-> **Production-ready URL shortening service similar to Bitly or TinyURL**
+> **URL shortening service similar to Bitly or TinyURL**
 
 ![Url Shortener Architecture](diagrams/url-shortener.excalidraw.png)
 
