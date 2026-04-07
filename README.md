@@ -66,7 +66,7 @@
 - **Package Manager**: [pnpm](https://pnpm.io/) - Fast, efficient package management
 - **Containerization**: [Docker](https://www.docker.com/) - Consistent deployment
 - **Testing**: [Jest](https://jestjs.io/) - Comprehensive test suite
-- **Logging**: [Pino](https://getpino.io/) - High-performance logging
+  
 
 ## 📦 **Installation & Setup**
 
